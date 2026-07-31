@@ -1,34 +1,95 @@
 {
-  "name": "emotion",
+  "name": "lushun-map-agent",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "路順 AI — 多地址地圖標註與路線優化桌面應用",
+  "author": {
+    "name": "路順 AI",
+    "email": "lushun@example.com"
+  },
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "icon": "node scripts/generate-icon.mjs",
+    "electron:dev": "npm run icon && concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "electron:build": "npm run icon && npm run build && electron-builder --publish never",
+    "electron:build:linux": "npm run icon && npm run build && electron-builder --linux --publish never",
+    "electron:build:dir": "npm run icon && npm run build && electron-builder --dir --publish never"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
     "antd": "^5.11.0",
+    "leaflet": "^1.9.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.11.0",
     "react-id-swiper": "^4.0.0",
+    "react-leaflet": "^4.2.1",
     "react-slick": "^0.29.0",
     "slick-carousel": "^1.8.1",
     "swiper": "^11.0.3"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.21",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@vitejs/plugin-react": "^4.0.3",
+    "concurrently": "^9.2.4",
+    "cross-env": "^7.0.3",
+    "electron": "^36.9.5",
+    "electron-builder": "^26.15.3",
     "eslint": "^8.45.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
-    "vite": "^4.4.5"
+    "vite": "^4.4.5",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.lushun.mapagent",
+    "productName": "路順 AI",
+    "copyright": "Copyright © 路順 AI",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Travel",
+      "icon": "build/icon.png",
+      "synopsis": "多地址地圖標註與路線優化"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.travel",
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "路順 AI"
+    }
   }
 }
