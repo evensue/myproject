@@ -1,8 +1,29 @@
-# React + Vite
+# 路順 AI · Map Route Agent
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+輸入多個地址後，在地圖上標註地點，並自動排出比較順暢的開車路線。
 
-Currently, two official plugins are available:
+## 功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 一次貼上多個地址（每行一個）
+- 地圖標註起點 / 途經點 / 終點
+- 以 OSRM Trip 優化停靠順序（道路距離）
+- 可固定第一個地址為起點、可選擇回到起點
+- Agent 對話式說明建議順序與預估距離／時間
+
+## 使用
+
+```bash
+npm install
+npm run dev
+```
+
+開啟終端機顯示的本機網址即可。左側貼上地址，按「規劃最順路線」。
+
+## 技術
+
+- React + Vite
+- Leaflet / React-Leaflet（地圖）
+- Photon（地址定位）
+- OSRM（道路路線與順序優化）
+
+地圖與路線服務使用公開 API，請適度使用、避免高頻率大量請求。
